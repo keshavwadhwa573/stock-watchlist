@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticker — Stock Watchlist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <h1 class="brand">Ticker</h1>
+      <p class="tagline">Watch the stocks that matter to you.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Log in</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input type="text" id="login-username" placeholder="Username" required />
+        <input type="password" id="login-password" placeholder="Password" required />
+        <button type="submit">Log in</button>
+        <p class="form-error" id="login-error"></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="register-username" placeholder="Username" required />
+        <input type="password" id="register-password" placeholder="Password (min 6 characters)" required />
+        <button type="submit">Create account</button>
+        <p class="form-error" id="register-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen" class="app-screen hidden">
+    <header class="topbar">
+      <h1 class="brand">Ticker</h1>
+      <div class="topbar-right">
+        <span id="welcome-msg"></span>
+        <button id="logout-btn" class="link-btn">Log out</button>
+      </div>
+    </header>
+
+    <main class="layout-single">
+      <section class="panel">
+        <h2>Add a stock</h2>
+        <form id="search-form" class="search-row">
+          <input type="text" id="search-symbol" placeholder="Symbol (e.g. AAPL, MSFT, TSLA)" required />
+          <button type="submit">Search</button>
+        </form>
+
+        <div id="search-result" class="search-result hidden"></div>
+        <p id="search-error" class="form-error"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Your watchlist</h2>
+          <button id="refresh-btn" class="link-btn">Refresh prices</button>
+        </div>
+
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Price</th>
+              <th>Change</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="watchlist-body"></tbody>
+        </table>
+
+        <p id="empty-state" class="empty-state hidden">Your watchlist is empty — search for a symbol above to add one.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

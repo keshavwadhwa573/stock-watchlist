@@ -1,0 +1,190 @@
+/* Same design tokens as the expense tracker (Ledger) for a consistent
+   look across both projects: deep navy + brass accent, serif display
+   type, monospace for numbers. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #10192A;
+  --panel: #17233A;
+  --panel-line: #29394F;
+  --text: #E9E7DE;
+  --muted: #8FA0B6;
+  --brass: #C9A24B;
+  --brass-soft: rgba(201, 162, 75, 0.15);
+  --good: #5C9C74;
+  --bad: #C15C42;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, rgba(201,162,75,0.06), transparent 40%), var(--ink);
+}
+
+.auth-card {
+  width: 360px;
+  padding: 40px 36px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 4px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  margin: 0 0 4px 0;
+  color: var(--text);
+  border-bottom: 2px solid var(--brass);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.tagline { color: var(--muted); font-size: 0.85rem; margin: 12px 0 24px 0; }
+
+.tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid var(--panel-line); }
+
+.tab-btn {
+  flex: 1; background: none; border: none; color: var(--muted);
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+  padding: 10px 0; cursor: pointer; border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn.active { color: var(--brass); border-bottom-color: var(--brass); }
+
+.auth-form, .search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-row { flex-direction: row; }
+.search-row input { flex: 1; }
+
+input, select {
+  background: var(--ink);
+  border: 1px solid var(--panel-line);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+input:focus, button:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+button[type="submit"] {
+  background: var(--brass);
+  color: var(--ink);
+  border: none;
+  padding: 11px 18px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+  white-space: nowrap;
+}
+
+button[type="submit"]:hover { filter: brightness(1.08); }
+
+.form-error { color: var(--bad); font-size: 0.8rem; min-height: 1em; margin: 8px 0 0 0; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 40px; border-bottom: 1px solid var(--panel-line);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 0.85rem; }
+
+.link-btn {
+  background: none; border: none; color: var(--brass);
+  cursor: pointer; font-size: 0.85rem; font-family: var(--font-body); text-decoration: underline;
+}
+
+.layout-single {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 14px 0;
+}
+
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+.search-result {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--panel-line);
+  border-radius: 3px;
+  background: var(--brass-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-result .quote-symbol { font-weight: 600; }
+.search-result .quote-price { font-family: var(--font-mono); }
+
+.stock-table { width: 100%; border-collapse: collapse; }
+
+.stock-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0 10px 10px 10px;
+  border-bottom: 1px solid var(--panel-line);
+}
+
+.stock-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--panel-line);
+  font-size: 0.88rem;
+}
+
+.stock-table td.price, .stock-table td.change { font-family: var(--font-mono); }
+
+.change-positive { color: var(--good); }
+.change-negative { color: var(--bad); }
+
+.row-delete { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.8rem; }
+.row-delete:hover { color: var(--bad); }
+
+.empty-state { text-align: center; color: var(--muted); padding: 32px 0; font-size: 0.85rem; }
